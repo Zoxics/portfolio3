@@ -23,6 +23,13 @@ export default function StatusBar({ visible, done }) {
           >
             GITHUB
           </a>
+          <a
+            href="https://www.linkedin.com/in/jack-nargi-85693533a/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LINKEDIN
+          </a>
           <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
             RESUME
           </a>
