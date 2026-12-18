@@ -1,4 +1,5 @@
 import DataFlicker from "./DataFlicker";
+import { RESUME, GITHUB, LINKEDIN } from "../data/links";
 
 export default function StatusBar({ visible, done }) {
   return (
@@ -17,20 +18,20 @@ export default function StatusBar({ visible, done }) {
           <a href="#projects">PROJECTS</a>
           <a href="#contact">CONTACT</a>
           <a
-            href="https://github.com/Zoxics"
+            href={GITHUB.href}
             target="_blank"
             rel="noopener noreferrer"
           >
             GITHUB
           </a>
           <a
-            href="https://www.linkedin.com/in/jacknargi/"
+            href={LINKEDIN.href}
             target="_blank"
             rel="noopener noreferrer"
           >
             LINKEDIN
           </a>
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+          <a href={RESUME.href} target="_blank" rel="noopener noreferrer">
             RESUME
           </a>
         </nav>

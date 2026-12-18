@@ -17,6 +17,7 @@ export default function ProjectsGrid({ cardsActive, cardDelay }) {
         {projects.map((project, i) => (
           <div
             key={project.slug}
+            id={project.slug}
             role="listitem"
             className={wideFirst && i === 0 ? "projects-grid__item--wide" : undefined}
           >
