@@ -1,13 +1,11 @@
-import PortfolioDiagram from '../diagrams/PortfolioDiagram'
-import DiscordDiagram   from '../diagrams/DiscordDiagram'
-import DeployDiagram    from '../diagrams/DeployDiagram'
-import WearableDiagram  from '../diagrams/WearableDiagram'
+import DiscordDiagram        from '../diagrams/DiscordDiagram'
+import BeerRetrieverDiagram from '../diagrams/BeerRetrieverDiagram'
+import DoQuantumDiagram     from '../diagrams/DoQuantumDiagram'
 
 const MAP = {
-  portfolio: PortfolioDiagram,
-  discord:   DiscordDiagram,
-  deploy:    DeployDiagram,
-  wearable:  WearableDiagram,
+  discord:        DiscordDiagram,
+  beerretriever:  BeerRetrieverDiagram,
+  doquantum:      DoQuantumDiagram,
 }
 
 export default function DiagramRenderer({ type }) {

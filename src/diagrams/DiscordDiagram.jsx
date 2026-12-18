@@ -61,59 +61,61 @@ export default function DiscordDiagram() {
       <text x="112" y="20" fill="#484840" fontSize="5.5"># general</text>
       <text x="252" y="20" fill="#252520" fontSize="5">⚙ 🔍</text>
 
-      {/* Messages */}
+      {/* Messages — each row: header at y, box 3px below, 22px row pitch */}
       {/* User message */}
       <g style={APPEAR(0)}>
-        <circle cx="116" cy="46" r="5" fill="none" stroke="#252520" strokeWidth="0.5"/>
-        <text x="116" y="49" textAnchor="middle" fill="#484840" fontSize="5">U</text>
-        <text x="126" y="44" fill="#686858" fontSize="5.5" fontWeight="500">user_01</text>
-        <text x="175" y="44" fill="#2a2a22" fontSize="4.5">today 12:01</text>
-        <rect x="126" y="47" width="80" height="8" rx="1" fill="none" stroke="#1e1e18" strokeWidth="0.4"/>
-        <text x="130" y="53" fill="#484840" fontSize="4.5">!ping</text>
+        <circle cx="116" cy="42" r="5" fill="none" stroke="#252520" strokeWidth="0.5"/>
+        <text x="116" y="42" textAnchor="middle" dominantBaseline="central" fill="#484840" fontSize="5">U</text>
+        <text x="126" y="40" fill="#686858" fontSize="5.5" fontWeight="500">user_01</text>
+        <text x="166" y="40" fill="#2a2a22" fontSize="4.5">today 12:01</text>
+        <rect x="126" y="43" width="80" height="10" rx="1" fill="none" stroke="#1e1e18" strokeWidth="0.4"/>
+        <text x="130" y="50" fill="#484840" fontSize="4.5">!ping</text>
       </g>
 
       {/* Bot response */}
       <g style={APPEAR(600)}>
-        <circle cx="116" cy="72" r="5" fill="rgba(232,82,26,0.1)" stroke="#e8521a" strokeWidth="0.5" opacity="0.6"/>
-        <text x="116" y="75" textAnchor="middle" fill="#e8521a" fontSize="5" opacity="0.7">B</text>
-        <text x="126" y="70" fill="#e8521a" fontSize="5.5" fontWeight="500" opacity="0.7">BOT</text>
-        <rect x="138" y="69" width="22" height="5" rx="1" fill="#1a0c04" stroke="#e8521a" strokeWidth="0.3" opacity="0.5"/>
-        <text x="140" y="73" fill="#e8521a" fontSize="3.5" opacity="0.6">APP</text>
-        <text x="168" y="70" fill="#2a2a22" fontSize="4.5">today 12:01</text>
-        <rect x="126" y="73" width="110" height="8" rx="1" fill="rgba(232,82,26,0.04)" stroke="#e8521a" strokeWidth="0.3" opacity="0.5"/>
-        <text x="130" y="79" fill="#7a6a60" fontSize="4.5">Pong! Latency: 42ms</text>
+        <circle cx="116" cy="68" r="5" fill="rgba(232,82,26,0.1)" stroke="#e8521a" strokeWidth="0.5" opacity="0.6"/>
+        <text x="116" y="68" textAnchor="middle" dominantBaseline="central" fill="#e8521a" fontSize="5" opacity="0.7">B</text>
+        <text x="126" y="66" fill="#e8521a" fontSize="5.5" fontWeight="500" opacity="0.7">BOT</text>
+        <rect x="143" y="61" width="16" height="6" rx="1" fill="#1a0c04" stroke="#e8521a" strokeWidth="0.3" opacity="0.5"/>
+        <text x="151" y="64" textAnchor="middle" dominantBaseline="central" fill="#e8521a" fontSize="3.5" opacity="0.6">APP</text>
+        <text x="166" y="66" fill="#2a2a22" fontSize="4.5">today 12:01</text>
+        <rect x="126" y="69" width="110" height="10" rx="1" fill="rgba(232,82,26,0.04)" stroke="#e8521a" strokeWidth="0.3" opacity="0.5"/>
+        <text x="130" y="76" fill="#7a6a60" fontSize="4.5">Pong! Latency: 42ms</text>
       </g>
 
       {/* User message 2 */}
       <g style={APPEAR(300)}>
-        <circle cx="116" cy="98" r="5" fill="none" stroke="#252520" strokeWidth="0.5"/>
-        <text x="116" y="101" textAnchor="middle" fill="#484840" fontSize="5">U</text>
-        <text x="126" y="96" fill="#686858" fontSize="5.5" fontWeight="500">user_01</text>
-        <text x="175" y="96" fill="#2a2a22" fontSize="4.5">today 12:04</text>
-        <rect x="126" y="99" width="100" height="8" rx="1" fill="none" stroke="#1e1e18" strokeWidth="0.4"/>
-        <text x="130" y="105" fill="#484840" fontSize="4.5">!ask what is entropy</text>
+        <circle cx="116" cy="94" r="5" fill="none" stroke="#252520" strokeWidth="0.5"/>
+        <text x="116" y="94" textAnchor="middle" dominantBaseline="central" fill="#484840" fontSize="5">U</text>
+        <text x="126" y="92" fill="#686858" fontSize="5.5" fontWeight="500">user_01</text>
+        <text x="166" y="92" fill="#2a2a22" fontSize="4.5">today 12:04</text>
+        <rect x="126" y="95" width="100" height="10" rx="1" fill="none" stroke="#1e1e18" strokeWidth="0.4"/>
+        <text x="130" y="102" fill="#484840" fontSize="4.5">!ask what is entropy</text>
       </g>
 
       {/* Bot LLM response */}
       <g style={APPEAR(900)}>
-        <circle cx="116" cy="124" r="5" fill="rgba(232,82,26,0.1)" stroke="#e8521a" strokeWidth="0.5" opacity="0.6"/>
-        <text x="116" y="127" textAnchor="middle" fill="#e8521a" fontSize="5" opacity="0.7">B</text>
-        <text x="126" y="122" fill="#e8521a" fontSize="5.5" opacity="0.7">BOT</text>
-        <text x="168" y="122" fill="#2a2a22" fontSize="4.5">today 12:04</text>
-        <rect x="126" y="125" width="148" height="20" rx="1" fill="rgba(232,82,26,0.03)" stroke="#e8521a" strokeWidth="0.3" opacity="0.4"/>
-        <text x="130" y="131" fill="#686858" fontSize="4.5">Entropy is a measure of</text>
-        <text x="130" y="137" fill="#686858" fontSize="4.5">disorder in a system...</text>
+        <circle cx="116" cy="120" r="5" fill="rgba(232,82,26,0.1)" stroke="#e8521a" strokeWidth="0.5" opacity="0.6"/>
+        <text x="116" y="120" textAnchor="middle" dominantBaseline="central" fill="#e8521a" fontSize="5" opacity="0.7">B</text>
+        <text x="126" y="118" fill="#e8521a" fontSize="5.5" fontWeight="500" opacity="0.7">BOT</text>
+        <rect x="143" y="113" width="16" height="6" rx="1" fill="#1a0c04" stroke="#e8521a" strokeWidth="0.3" opacity="0.5"/>
+        <text x="151" y="116" textAnchor="middle" dominantBaseline="central" fill="#e8521a" fontSize="3.5" opacity="0.6">APP</text>
+        <text x="166" y="118" fill="#2a2a22" fontSize="4.5">today 12:04</text>
+        <rect x="126" y="121" width="148" height="26" rx="1" fill="rgba(232,82,26,0.03)" stroke="#e8521a" strokeWidth="0.3" opacity="0.4"/>
+        <text x="130" y="129" fill="#686858" fontSize="4.5">Entropy is a measure of</text>
+        <text x="130" y="136" fill="#686858" fontSize="4.5">disorder in a system...</text>
         <text x="130" y="143" fill="#484840" fontSize="4">via Ollama · llama3</text>
       </g>
 
       {/* Typing indicator */}
       <g style={{ animation: 'node-pulse 1.5s ease-in-out infinite' }}>
         <circle cx="116" cy="162" r="5" fill="rgba(232,82,26,0.08)" stroke="#e8521a" strokeWidth="0.4" opacity="0.4"/>
-        <text x="116" y="165" textAnchor="middle" fill="#e8521a" fontSize="5" opacity="0.5">B</text>
-        <text x="126" y="165" fill="#3a3a30" fontSize="5">BOT is typing</text>
-        <circle cx="165" cy="163" r="1.5" fill="#484840"/>
-        <circle cx="170" cy="163" r="1.5" fill="#484840"/>
-        <circle cx="175" cy="163" r="1.5" fill="#484840"/>
+        <text x="116" y="162" textAnchor="middle" dominantBaseline="central" fill="#e8521a" fontSize="5" opacity="0.5">B</text>
+        <text x="126" y="162" dominantBaseline="central" fill="#3a3a30" fontSize="5">BOT is typing</text>
+        <circle cx="174" cy="162" r="1.5" fill="#484840"/>
+        <circle cx="180" cy="162" r="1.5" fill="#484840"/>
+        <circle cx="186" cy="162" r="1.5" fill="#484840"/>
       </g>
 
       {/* Input bar */}

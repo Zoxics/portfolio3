@@ -16,9 +16,10 @@ export default function Hero({ visible }) {
 
       <p className="hero__desc">
         Building software systems from low-level deployment tooling to
-        AI-integrated applications. Final semester Computer Science at SVCC.
-        Interested in application engineering, tooling, and anything with
-        moving parts.
+        AI-integrated applications. Computer Science at the University of
+        Virginia with an AI concentration, and part of a research team studying
+        quantum computing control systems. Interested in application
+        engineering, tooling, and anything with moving parts.
       </p>
 
       <div className="hero__meta">
@@ -34,11 +35,15 @@ export default function Hero({ visible }) {
         </div>
         <div className="hero__meta-item">
           <span className="hero__meta-key">STACK</span>
-          <span className="hero__meta-val">React · Python · C# · Java</span>
+          <span className="hero__meta-val">React · Python · Java · TypeScript</span>
         </div>
         <div className="hero__meta-item">
           <span className="hero__meta-key">AVAIL</span>
-          <span className="hero__meta-val">2025</span>
+          <span className="hero__meta-val">SUMMER_2027</span>
+        </div>
+        <div className="hero__meta-item">
+          <span className="hero__meta-key">SCHOOL</span>
+          <span className="hero__meta-val">UNIVERSITY OF VIRGINIA</span>
         </div>
       </div>
     </section>

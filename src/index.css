@@ -347,6 +347,11 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
   border: 1px solid var(--border-active);
 }
 
+.project-card__status--in_progress {
+  color: var(--orange);
+  border: 1px solid var(--border-active);
+}
+
 .project-card__status--concept {
   color: var(--text-dim);
   border: 1px solid var(--border);
