@@ -5,6 +5,7 @@ import DiagramRenderer from "./DiagramRenderer";
 const STATUS_LABEL = {
   LIVE: "LIVE",
   IN_DEVELOPMENT: "IN_DEV",
+  IN_PROGRESS: "IN_PROGRESS",
   CONCEPT: "CONCEPT",
 };
 
