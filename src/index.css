@@ -556,6 +556,148 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
   letter-spacing: 0.1em;
 }
 
+/* ─── Corner coordinates ─── */
+
+.coord-corner {
+  position: fixed;
+  z-index: 5;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  pointer-events: none;
+  user-select: none;
+  transition: color 0.4s, opacity 0.2s;
+}
+.coord-corner.is-locked   { color: var(--text-dim); }
+.coord-corner.is-glitching { color: var(--orange); }
+.coord-corner--tl { top: calc(var(--bar-h) + 10px); left: 12px; }
+.coord-corner--tr { top: calc(var(--bar-h) + 10px); right: 12px; }
+.coord-corner--bl { bottom: 10px; left: 12px; }
+.coord-corner--br { bottom: 10px; right: 12px; }
+
+/* ─── Boot: runner lines, intersection flashes, scan beam ─── */
+
+@keyframes run-head {
+  from { stroke-dashoffset: 6; }
+  to   { stroke-dashoffset: -100; }
+}
+
+@keyframes node-flash {
+  0%   { opacity: 0;    transform: translate(-50%, -50%) scale(0.4); }
+  30%  { opacity: 0.95; transform: translate(-50%, -50%) scale(1.4); }
+  100% { opacity: 0;    transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes beam-sweep {
+  0%   { transform: translateY(-90px); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+.grid-head {
+  stroke: var(--orange);
+  stroke-width: 1.2;
+  stroke-dasharray: 6 200;
+  stroke-dashoffset: 6;
+  opacity: 0.85;
+  animation: run-head var(--d) cubic-bezier(0.4, 0, 0.2, 1) var(--delay) both;
+}
+
+.grid-flash {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--orange);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: node-flash 800ms ease-out var(--delay) both;
+}
+
+.boot-beam {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 90px;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(to right, transparent, var(--orange) 15%, var(--orange) 85%, transparent) bottom / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(232, 82, 26, 0), rgba(232, 82, 26, 0.07));
+  animation: beam-sweep var(--d) cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* ─── Ambient: signal pulses, node pings, slow beam ─── */
+
+@keyframes ambient-in    { from { opacity: 0; } to { opacity: 1; } }
+@keyframes signal-run    { from { stroke-dashoffset: 8; } to { stroke-dashoffset: -100; } }
+@keyframes ambient-sweep {
+  0%   { transform: translateY(-70px); }
+  70%, 100% { transform: translateY(100vh); }
+}
+@keyframes node-breathe  { 0%, 100% { opacity: 0.12; } 50% { opacity: 0.5; } }
+@keyframes node-ring {
+  0%   { width: 6px;  height: 6px;  opacity: 0.35; }
+  35%  { width: 30px; height: 30px; opacity: 0; }
+  100% { width: 30px; height: 30px; opacity: 0; }
+}
+
+.signal {
+  stroke: var(--orange);
+  stroke-width: 1;
+  stroke-dasharray: 8 200;
+  stroke-dashoffset: 8;
+  opacity: 0.3;
+  animation: signal-run 2.6s linear both;
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: ambient-in 2.5s ease both;
+}
+
+.ambient-beam {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 70px;
+  transform: translateY(-70px);
+  background:
+    linear-gradient(to right, transparent, rgba(232, 82, 26, 0.12) 30%, rgba(232, 82, 26, 0.12) 70%, transparent) bottom / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgba(232, 82, 26, 0), rgba(232, 82, 26, 0.03));
+  animation: ambient-sweep 22s linear 2s infinite;
+}
+
+.node-ping { position: absolute; width: 0; height: 0; }
+
+.node-ping__dot {
+  position: absolute;
+  left: -1.5px; top: -1.5px;
+  width: 3px; height: 3px;
+  background: var(--orange);
+  opacity: 0.12;
+  animation: node-breathe var(--p, 7s) ease-in-out var(--dl, 0s) infinite;
+}
+
+.node-ping__ring {
+  position: absolute;
+  left: 0; top: 0;
+  width: 6px; height: 6px;
+  border: 1px solid var(--orange);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  animation: node-ring var(--p2, 10s) ease-out var(--dl, 0s) infinite;
+}
+
+/* ─── Reduced motion: no boot animation, no ambient layers ─── */
+
+@media (prefers-reduced-motion: reduce) {
+  .grid-head, .grid-flash, .boot-beam, .ambient, .signal { display: none !important; }
+  .scanline-reveal,
+  .scanline-reveal.is-revealed { clip-path: none; animation: none; }
+}
+
 /* ─── Mobile ─── */
 
 @media (max-width: 900px) {
@@ -581,6 +723,7 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
   .status-bar__nav { flex-wrap: wrap; gap: 6px 16px; }
   .status-bar__right { display: none; }
   .footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .node-ping--extra { display: none; }
 }
 
 @media (max-width: 360px) {

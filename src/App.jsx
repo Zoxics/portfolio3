@@ -25,11 +25,18 @@ export default function App() {
 
   return (
     <div className="app">
-      <Grid visible={boot.gridVisible} />
+      <Grid
+        visible={boot.gridVisible}
+        scale={boot.scale}
+        reduced={boot.reduced}
+        beam={boot.heroVisible}
+        ambient={boot.done}
+      />
 
       <CoordCounter
         cycling={boot.coordsCycling}
         locked={boot.coordsLocked}
+        glitch={boot.done && !boot.reduced}
         finalValue="[42, 60]"
         className="coord-corner--tl"
         style={{ opacity: coordOpacity }}
@@ -37,6 +44,7 @@ export default function App() {
       <CoordCounter
         cycling={boot.coordsCycling}
         locked={boot.coordsLocked}
+        glitch={boot.done && !boot.reduced}
         finalValue="[10, 86]"
         className="coord-corner--tr"
         style={{ opacity: coordOpacity }}
@@ -44,6 +52,7 @@ export default function App() {
       <CoordCounter
         cycling={boot.coordsCycling}
         locked={boot.coordsLocked}
+        glitch={boot.done && !boot.reduced}
         finalValue="[42, 60]"
         className="coord-corner--bl"
         style={{ opacity: coordOpacity }}
@@ -51,6 +60,7 @@ export default function App() {
       <CoordCounter
         cycling={boot.coordsCycling}
         locked={boot.coordsLocked}
+        glitch={boot.done && !boot.reduced}
         finalValue="[10, 88]"
         className="coord-corner--br"
         style={{ opacity: coordOpacity }}
