@@ -32,8 +32,8 @@ export default function DoQuantumDiagram() {
       {/* Axes */}
       <line x1="40" y1="30" x2="40" y2="158" stroke="#484840" strokeWidth="0.8"/>
       <line x1="40" y1="158" x2="272" y2="158" stroke="#484840" strokeWidth="0.8"/>
-      <text x="156" y="174" textAnchor="middle" fill="#484840" fontSize="5.5" letterSpacing="0.5">QUBIT COUNT →</text>
-      <text x="18" y="94" fill="#484840" fontSize="5.5" letterSpacing="0.5" transform="rotate(-90 18 94)" textAnchor="middle">CAPACITY</text>
+      <text x="156" y="174" textAnchor="middle" fill="var(--text-dim)" fontSize="5.5" letterSpacing="0.5">QUBIT COUNT →</text>
+      <text x="18" y="94" fill="var(--text-dim)" fontSize="5.5" letterSpacing="0.5" transform="rotate(-90 18 94)" textAnchor="middle">CAPACITY</text>
 
       {/* Qubit count (reference) */}
       <path className="dq-draw" d="M 40 158 L 272 52" fill="none" stroke="#686858" strokeWidth="1"/>
@@ -41,11 +41,11 @@ export default function DoQuantumDiagram() {
       <path className="dq-draw dq-draw2" d="M 40 158 Q 170 140 272 36" fill="none" stroke="#e8521a" strokeWidth="1.2"/>
 
       {/* Labels */}
-      <text x="214" y="72" fill="#686858" fontSize="5">QUBITS</text>
-      <text x="170" y="116" fill="#e8521a" fontSize="5" opacity="0.8">CONTROL CAPACITY</text>
-      <text x="48" y="44" fill="#e8521a" fontSize="5.5" opacity="0.7" style={{ animation: 'node-pulse 2s ease-in-out infinite' }}>CLOPS</text>
+      <text x="214" y="72" fill="var(--text)" fontSize="5">QUBITS</text>
+      <text x="170" y="116" fill="var(--orange)" fontSize="5">CONTROL CAPACITY</text>
+      <text x="48" y="44" fill="var(--orange)" fontSize="5.5" style={{ animation: 'node-pulse 2s ease-in-out infinite' }}>CLOPS</text>
 
-      <text x="12" y="186" fill="#2a2a22" fontSize="6">SIG: CONTROL_SCALING_v1</text>
+      <text x="12" y="186" fill="var(--text-dim)" fontSize="6">SIG: CONTROL_SCALING_v1</text>
     </svg>
   )
 }

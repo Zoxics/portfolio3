@@ -9,7 +9,7 @@
   --orange-mid: rgba(232, 82, 26, 0.25);
   --text: #b8b8a8;
   --text-bright: #deded0;
-  --text-dim: #585850;
+  --text-dim: #84847a;  /* ≥5:1 on every surface; labels, nav, placeholders */
   --text-muted: #2c2c28;
   --green: #39d353;
   --font: 'JetBrains Mono', 'Courier New', monospace;
@@ -83,6 +83,9 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
 /* ─── App Shell ─── */
 
 .app { min-height: 100vh; position: relative; }
+
+/* Fixed header: keep anchored sections clear of it at every width */
+.projects-section, .contact-section { scroll-margin-top: var(--bar-h); }
 
 /* ─── Grid ─── */
 
@@ -164,11 +167,11 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
 }
 
 .status-bar__ok { color: var(--green); animation: flicker 10s ease-in-out infinite; }
-.status-bar__fps { color: var(--text-muted); }
+.status-bar__fps { color: var(--text-dim); }
 
 .data-flicker {
   font-size: 9px;
-  color: var(--text-muted);
+  color: var(--text-dim);
   letter-spacing: 0.04em;
 }
 
@@ -364,6 +367,16 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
   align-items: start;
 }
 
+/* Featured: spans the full row; extra width goes to the diagram, not the text */
+.projects-grid__item--wide { grid-column: 1 / -1; }
+
+.project-card--featured .project-card__body { grid-template-columns: 1.6fr 1fr; gap: 28px; }
+.project-card--featured .project-card__info { max-width: 420px; }
+
+/* Stacked: diagram on top at full card width so its text stays legible */
+.project-card--stacked .project-card__body { grid-template-columns: 1fr; }
+.project-card--stacked .project-card__info { max-width: 560px; }
+
 /* ─── Diagram with coord corners ─── */
 
 .project-card__diagram-wrap {
@@ -372,7 +385,7 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
 }
 
 .project-card__diagram-inner {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   background: #060606;
   border: 1px solid var(--border);
   overflow: hidden;
@@ -444,6 +457,28 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
   font-weight: 300;
 }
 
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.project-card__link {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  color: var(--orange);
+  border: 1px solid var(--border-active);
+  transition: background 0.2s;
+}
+
+a.project-card__link:hover { background: var(--orange-dim); }
+
+.project-card__link--static {
+  color: var(--text-dim);
+  border-color: var(--border-bright);
+}
+
 /* ─── Scanline Reveal ─── */
 
 .scanline-reveal { clip-path: inset(0 0 100% 0); }
@@ -458,8 +493,31 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
 
 .contact-inner {
   padding: 40px var(--pad) 0;
-  max-width: 580px;
+  max-width: 900px;
+  display: grid;
+  grid-template-columns: minmax(0, 580px) 1fr;
+  gap: 40px;
+  align-items: start;
 }
+
+.contact-direct {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.contact-direct__link {
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border-bright);
+  align-self: flex-start;
+  padding-bottom: 2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.contact-direct__link:hover { color: var(--orange); border-bottom-color: var(--orange); }
 
 .contact-form {
   display: flex;
@@ -552,7 +610,7 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
   justify-content: space-between;
   align-items: center;
   font-size: 9px;
-  color: var(--text-muted);
+  color: var(--text-dim);
   letter-spacing: 0.1em;
 }
 
@@ -703,10 +761,13 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
 @media (max-width: 900px) {
   :root { --pad: 20px; }
   .status-bar__nav { gap: 16px; }
-  .projects-section, .contact-section { scroll-margin-top: var(--bar-h); }
   .projects-grid { grid-template-columns: 1fr; }
-  .project-card__body { grid-template-columns: 1fr; }
+  .project-card__body,
+  .project-card--featured .project-card__body { grid-template-columns: 1fr; }
+  .project-card--featured .project-card__info,
+  .project-card--stacked .project-card__info { max-width: none; }
   .form-row { grid-template-columns: 1fr; }
+  .contact-inner { grid-template-columns: 1fr; gap: 28px; }
   .data-flicker { display: none; }
   .hero__name { font-size: clamp(30px, 8vw, 48px); }
 }
