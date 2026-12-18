@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { useEmailJS } from '../hooks/useEmailJS'
-
-const CONTACT_EMAIL = 'nargijonathan@gmail.com'
+import { CONTACT_EMAIL } from '../data/links'
 
 const STATUS_MSG = {
   sending: '// TRANSMITTING...',
