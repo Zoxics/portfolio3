@@ -24,7 +24,7 @@ export default function StatusBar({ visible, done }) {
             GITHUB
           </a>
           <a
-            href="https://www.linkedin.com/in/jack-nargi-85693533a/"
+            href="https://www.linkedin.com/in/jacknargi/"
             target="_blank"
             rel="noopener noreferrer"
           >
