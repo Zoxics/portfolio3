@@ -560,12 +560,32 @@ button, input, textarea { font-family: var(--font); cursor: crosshair; }
 
 @media (max-width: 900px) {
   :root { --pad: 20px; }
-  .status-bar__nav { display: none; }
+  .status-bar__nav { gap: 16px; }
+  .projects-section, .contact-section { scroll-margin-top: var(--bar-h); }
   .projects-grid { grid-template-columns: 1fr; }
   .project-card__body { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .data-flicker { display: none; }
   .hero__name { font-size: clamp(30px, 8vw, 48px); }
+}
+
+/* Phones: logo on top, nav links wrap on a second row, status block hidden */
+@media (max-width: 640px) {
+  :root { --bar-h: 68px; }
+  .status-bar { align-items: center; }
+  .status-bar__left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .status-bar__nav { flex-wrap: wrap; gap: 6px 16px; }
+  .status-bar__right { display: none; }
+  .footer { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+
+@media (max-width: 360px) {
+  .status-bar__nav { gap: 6px 12px; }
+  .status-bar__nav a { font-size: 9px; letter-spacing: 0.06em; }
 }
 
 @media (max-width: 480px) {
