@@ -15,11 +15,11 @@ export default function Hero({ visible }) {
       <p className="hero__role">SOFTWARE DEVELOPER // CS STUDENT</p>
 
       <p className="hero__desc">
-        Building software systems from low-level deployment tooling to
-        AI-integrated applications. Computer Science at the University of
-        Virginia with an AI concentration, and part of a research team studying
-        quantum computing control systems. Interested in application
-        engineering, tooling, and anything with moving parts.
+        I build AI-integrated applications and the tooling around them.
+        Computer Science at the University of Virginia with an AI
+        concentration, and part of a research team studying quantum computing
+        control systems. Interested in application engineering, tooling, and
+        anything with moving parts.
       </p>
 
       <div className="hero__meta">

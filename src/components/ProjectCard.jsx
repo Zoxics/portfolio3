@@ -51,7 +51,39 @@ function CardCoord({ cycling, locked, finalValue }) {
   );
 }
 
-export default function ProjectCard({ project, active, delay, index = 0 }) {
+const EMPTY_VALUES = new Set(["", "—", "-"]);
+
+// `links` frontmatter: items separated by ";". "LABEL|https://url" renders a
+// link; a bare "LABEL" (e.g. PRIVATE_REPO) renders a non-clickable tag.
+function parseLinks(raw) {
+  if (!raw) return [];
+  return raw
+    .split(";")
+    .map((item) => item.trim())
+    .filter(Boolean)
+    .map((item) => {
+      const [label, url] = item.split("|").map((part) => part.trim());
+      return { label, url: url || null };
+    });
+}
+
+function Spec({ label, value }) {
+  if (!value || EMPTY_VALUES.has(value.trim())) return null;
+  return (
+    <div className="project-card__spec">
+      <span className="project-card__spec-key">{label}</span>
+      <span className="project-card__spec-val">{value}</span>
+    </div>
+  );
+}
+
+export default function ProjectCard({
+  project,
+  active,
+  delay,
+  index = 0,
+  layout = "stacked",
+}) {
   const [coordsCycling, setCoordsCycling] = useState(false);
   const [coordsLocked, setCoordsLocked] = useState(false);
 
@@ -71,11 +103,12 @@ export default function ProjectCard({ project, active, delay, index = 0 }) {
     };
   }, [active, delay]);
 
+  const links = parseLinks(project.links);
   const showCoord = coordsCycling || coordsLocked;
 
   return (
     <ScanlineReveal active={active} delay={delay}>
-      <article className="project-card">
+      <article className={`project-card project-card--${layout}`}>
         <div className="project-card__header">
           <h2 className="project-card__title">{project.title}</h2>
           <span className={`project-card__status ${statusClass}`}>
@@ -103,29 +136,38 @@ export default function ProjectCard({ project, active, delay, index = 0 }) {
             <p className="project-card__desc">{project.content}</p>
 
             <div className="project-card__specs">
-              {project.build && (
-                <div className="project-card__spec">
-                  <span className="project-card__spec-key">BUILD</span>
-                  <span className="project-card__spec-val">
-                    {project.build}
-                  </span>
-                </div>
-              )}
-              {project.languages && (
-                <div className="project-card__spec">
-                  <span className="project-card__spec-key">LANGUAGES</span>
-                  <span className="project-card__spec-val">
-                    {project.languages}
-                  </span>
-                </div>
-              )}
-              {project.year && (
-                <div className="project-card__spec">
-                  <span className="project-card__spec-key">YEAR</span>
-                  <span className="project-card__spec-val">{project.year}</span>
-                </div>
-              )}
+              <Spec label="BUILD" value={project.build} />
+              <Spec
+                label={project.fieldLabel ?? "LANGUAGES"}
+                value={project.languages}
+              />
+              <Spec label="YEAR" value={project.year} />
             </div>
+
+            {links.length > 0 && (
+              <div className="project-card__links">
+                {links.map(({ label, url }) =>
+                  url ? (
+                    <a
+                      key={label}
+                      className="project-card__link"
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {label}
+                    </a>
+                  ) : (
+                    <span
+                      key={label}
+                      className="project-card__link project-card__link--static"
+                    >
+                      {label}
+                    </span>
+                  ),
+                )}
+              </div>
+            )}
           </div>
         </div>
       </article>

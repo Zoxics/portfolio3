@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useEmailJS } from '../hooks/useEmailJS'
 
+const CONTACT_EMAIL = 'nargijonathan@gmail.com'
+
 const STATUS_MSG = {
   sending: '// TRANSMITTING...',
   success: '// MESSAGE_RECEIVED — ACK',
@@ -38,7 +40,7 @@ export default function ContactForm() {
           <div className="form-row">
             <div className="form-field">
               <label className="form-field__label" htmlFor="name">
-                IDENT
+                NAME
               </label>
               <input
                 className="form-field__input"
@@ -56,7 +58,7 @@ export default function ContactForm() {
 
             <div className="form-field">
               <label className="form-field__label" htmlFor="email">
-                ADDR
+                EMAIL
               </label>
               <input
                 className="form-field__input"
@@ -75,7 +77,7 @@ export default function ContactForm() {
 
           <div className="form-field">
             <label className="form-field__label" htmlFor="message">
-              PAYLOAD
+              MESSAGE
             </label>
             <textarea
               className="form-field__textarea"
@@ -105,6 +107,13 @@ export default function ContactForm() {
             )}
           </div>
         </form>
+
+        <div className="contact-direct">
+          <span className="form-field__label">OR EMAIL DIRECTLY</span>
+          <a className="contact-direct__link" href={`mailto:${CONTACT_EMAIL}`}>
+            {CONTACT_EMAIL}
+          </a>
+        </div>
       </div>
     </section>
   )

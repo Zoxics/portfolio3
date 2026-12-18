@@ -2,7 +2,8 @@
 title: DO_QUANTUM
 status: IN_PROGRESS
 build: —
-languages: Quantum computing research
+languages: Quantum control systems
+fieldLabel: FIELD
 year: 2026
 diagram: doquantum
 order: 2
