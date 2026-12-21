@@ -79,7 +79,7 @@ export default function Grid({ visible, scale = 1, reduced = false, beam = false
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
-        style={{ position: 'fixed', inset: 0, width: '100vw', height: '100vh', pointerEvents: 'none' }}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
       >
         <defs>
           <pattern id="fine-grid" width="80" height="80" patternUnits="userSpaceOnUse">
